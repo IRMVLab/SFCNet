@@ -14,7 +14,6 @@ parser.add_argument('--config', type=str, default="config_frust")
 parser.add_argument('--dataset', type=str, default="semkitti_trainset_spp")
 parser.add_argument("--network", default="ResNet_frust", type=str, help="the network to val")
 parser.add_argument('--num_workers', type=int, default=8, help='Number of workers [default: 8]')
-parser.add_argument('--loss', type=str, default="iou", choices=["iou", "ce"])
 FLAGS = parser.parse_args()
 
 GPU = FLAGS.gpu
