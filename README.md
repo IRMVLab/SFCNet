@@ -77,11 +77,38 @@ conda create -n spconv python=3.8
 Then install the dependence through pip:
 ```shell
 pip install -r requirements.txt
+# install torch scatter
+wget https://data.pyg.org/whl/torch-1.11.0%2Bcu113/torch_scatter-2.0.9-cp38-cp38-linux_x86_64.whl
+pip install torch_scatter-2.0.9-cp38-cp38-linux_x86_64.whl
+
+```
+Then modify the pytorch cmake prefix in [build.sh](build.sh)
+```bash
+# Change to your pytorch cmake prefix, like /usr/local/lib/python3.8/dist-packages/torch/share/cmake
+YOUR_PYTORCH_CMAKE_PREFIX= ...
 ```
 Then compile the spconv operator:
 ```shell
 bash build.sh
 ```
+If you meet the error like 
+```shell
+nvcc fatal   : Unsupported gpu architecture 'compute_89'
+```
+just add `export TORCH_CUDA_ARCH_LIST="8.6+PTX"` to [build.sh](build.sh) like
+```bash
+mkdir build
+cd build
+export TORCH_CUDA_ARCH_LIST="8.6+PTX"
+# Change to your pytorch cmake prefix, like /usr/local/lib/python3.8/dist-packages/torch/share/cmake
+YOUR_PYTORCH_CMAKE_PREFIX= ...
+cmake -DCMAKE_PREFIX_PATH=$YOUR_PYTORCH_CMAKE_PREFIX ..
+make
+mkdir ../lib
+cp src/spproj/libspproj.so ../lib/libspproj.so
+cd ..
+```
+Then rebuild it.
 ### :muscle: Training
 
 Train the model on SemanticKITTI

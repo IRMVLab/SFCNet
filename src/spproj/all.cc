@@ -19,4 +19,4 @@ static auto registry =
         torch::RegisterOperators()
                 .op("spproj::spherical_projection_index", &spproj::spherical_projection_index)
                 .op("spproj::fused_fps_select", &spproj::fused_frustfps_select)
-                .op("spproj::fused_frustconv_select", &spproj::fused_frustconv_select)
+                .op("spproj::fused_frustconv_select", &spproj::fused_frustconv_select);

@@ -300,8 +300,7 @@ class FrustConv2D(nn.Module):
 
     def forward(self, x, idi=None):
         flag, indice_data = x.get_neighbors_idx(self.indice_key)
-        if self.transpose and not self.transpose_new:
-            flag, indice_data = x.get_neighbors_idx("level{:d}to{:d}_idx".format(0, self.level))
+
         if idi is None:
             idi = torch.arange(x.gtensor.shape[0], dtype=torch.int32, device=x.device)
             if self.downsample:
